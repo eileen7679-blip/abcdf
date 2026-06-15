@@ -1,0 +1,516 @@
+:: StoryTitle
+馬來西亞文化制旅行
+
+
+:: StoryData
+{
+  "ifid": "EAA157A9-CDD3-48EC-BE10-94B52945CAEB",
+  "format": "SugarCube",
+  "format-version": "2.37.3",
+  "start": "Startup",
+  "tag-colors": {
+    "StoryInit": "blue"
+  },
+  "zoom": 1
+}
+
+
+:: \ ConfuseGame {"position":"750,1250","size":"100,100"}
+
+
+
+:: \ FailMamak {"position":"637.5,975","size":"100,100"}
+
+
+
+:: \ FinalResult {"position":"525,2025","size":"100,100"}
+
+
+
+:: \ GameStall {"position":"700,550","size":"100,100"}
+
+
+
+:: \ GestureShop {"position":"1100,1250","size":"100,100"}
+
+
+
+:: \ HappySatay {"position":"925,950","size":"100,100"}
+
+
+
+:: \ HelpMamak {"position":"512.5,975","size":"100,100"}
+
+
+
+:: \ Hub {"position":"762.5,975","size":"100,100"}
+
+
+
+:: \ KedaiRuncit {"position":"825,550","size":"100,100"}
+
+
+
+:: \ MamakStall {"position":"450,550","size":"100,100"}
+
+
+
+:: \ PlayGame {"position":"500,1250","size":"100,100"}
+
+
+
+:: \ Q1 {"position":"575,1500","size":"100,100"}
+
+
+
+:: \ Q1_Correct {"position":"825,1525","size":"100,100"}
+
+
+
+:: \ Q1_Wrong {"position":"700,1525","size":"100,100"}
+
+
+
+:: \ Q2 {"position":"950,1525","size":"100,100"}
+
+
+
+:: \ Q2_Correct {"position":"1225,1525","size":"100,100"}
+
+
+
+:: \ Q2_Wrong {"position":"1100,1525","size":"100,100"}
+
+
+
+:: \ Q3 {"position":"1350,1525","size":"100,100"}
+
+
+
+:: \ Q3_Correct {"position":"700,1775","size":"100,100"}
+
+
+
+:: \ Q3_Wrong {"position":"575,1775","size":"100,100"}
+
+
+
+:: \ Q4 {"position":"825,1775","size":"100,100"}
+
+
+
+:: \ Q4_Correct {"position":"325,1775","size":"100,100"}
+
+
+
+:: \ Q4_Wrong {"position":"200,1775","size":"100,100"}
+
+
+
+:: \ Q5 {"position":"450,1775","size":"100,100"}
+
+
+
+:: \ Q5_Correct {"position":"400,2050","size":"100,100"}
+
+
+
+:: \ Q5_Wrong {"position":"225,2025","size":"100,100"}
+
+
+
+:: \ QuestionSatay {"position":"1275,975","size":"100,100"}
+
+
+
+:: \ QuizIntro {"position":"950,550","size":"100,100"}
+
+
+
+:: \ SatayStall {"position":"575,550","size":"100,100"}
+
+
+
+:: \ ShySatay {"position":"1100,975","size":"100,100"}
+
+
+
+:: \ Start {"position":"700,2125","size":"100,100"}
+
+
+
+:: \ SuccessMamak {"position":"387.5,975","size":"100,100"}
+
+
+
+:: \ SuccessShop {"position":"900,1250","size":"100,100"}
+
+
+
+:: \ WatchGame {"position":"625,1250","size":"100,100"}
+
+
+
+:: BusStation {"position":"700,425","size":"100,100"}
+\:: BusStation
+巴士缓缓停下，车门打开，热气夹杂着香料味扑面而来。你的朋友 Ali 站在月台上挥手。
+
+Ali：“嘿！终于到了！欢迎来到马来西亚！”
+Ali：“今晚是周末，我们要去最热闹的 **<<vocab "pasar malam">>**（夜市）逛逛！”
+Ali：“你会看到很多好吃的，也会遇到不同族群的朋友。别紧张，跟我来吧。”
+Ali：“你想先去哪里体验？”
+
+[[去 Mamak 摊喝拉茶 -> MamakStall]]
+[[去沙爹摊吃晚餐 -> SatayStall]]
+[[去玩传统游戏 -> GameStall]]
+[[去便利店买水 -> KedaiRuncit]]
+[[我准备好了，直接去挑战测验 -> QuizIntro]]
+
+
+:: FinalResult {"position":"700,2000","size":"100,100"}
+\:: FinalResult
+<div style="text-align: center; padding: 20px;">
+    <h2>测验结束！</h2>
+    <p>你的最终得分是：<b style="font-size: 2em; color: #ff9800;"><<print $score>> / 100</b></p>
+    
+    <<if $score >= 80>>
+        <h3> 结局：夜市达人 (Pakar Pasar Malam)</h3>
+        <p>太厉害了！你不仅掌握了所有关键词汇，还完美融入了当地文化。</p>
+        <p>Ali 对你说：“你简直就像是在这里长大的一样！下次换你带我去玩！”</p>
+        <p>心情指数：<<print $mood + 20>> ❤️❤️❤️❤️❤️</p>
+    <<elseif $score >= 60>>
+        <h3>🙂 结局：文化探索家 (Penjelajah Budaya)</h3>
+        <p>做得不错！你学会了基本用语，虽然有些小误会，但这正是学习的乐趣。</p>
+        <p>Ali 对你说：“进步很快哦！再多练习几次就完美了。”</p>
+        <p>心情指数：<<print $mood + 10>> ❤️❤️❤️❤️</p>
+    <<else>>
+        <h3>😅 结局：迷路的新鲜人 (Pelajar Baru)</h3>
+        <p>看来夜市的文化冲击有点大。别气馁，多跟 Ali 练习几次吧！</p>
+        <p>Ali 对你说：“没关系，我们明天再来一次！我相信你会学会的。”</p>
+        <p>心情指数：<<print $mood>> ❤️❤️❤️</p>
+    <</if>>
+
+    <br><br>
+    [[重新游玩 -> Start]]
+</div>
+
+
+:: GameStall {"position":"625,1125","size":"100,100"}
+\:: GameStall
+<<set $location = "Game">>
+这里围了一群人，在玩一种用脚踢的球——藤球。
+还有人在玩“Gasing”(陀螺)。
+
+一位马来大叔邀请你：“Mari main! (来玩吧！)”
+Ali 解释：“这是我们的传统游戏。虽然你可能不会，但大家一起玩最重要。”
+
+[[尝试加入玩陀螺 -> PlayGame]]
+[[只在旁边观看拍照 -> WatchGame]]
+[[误以为要付钱才能看，拿出钱包 -> ConfuseGame]]
+
+\:: PlayGame
+<<set $mood += 15>>
+你笨拙地试图让陀螺旋转，结果失败了，大家都笑了起来。
+大叔拍拍你的肩膀：“没关系，多练习就会了！Welcome to Malaysia!”
+你感受到当地人的热情。
+[[回到夜市入口 -> Hub]]
+
+\:: WatchGame
+你在旁边欣赏大家的技术，并拍了好几张照片。
+Ali：“这也是很好的体验，观察也是学习的一部分。”
+[[回到夜市入口 -> Hub]]
+
+\:: ConfuseGame
+<<set $mood -= 5>>
+你拿出钱包想付门票。
+大叔摆摆手：“Tak payah bayar! (不用付钱！) 这是免费给大家玩的！”
+你脸红了，原来这里是开放式的社区活动。
+[[回到夜市入口 -> Hub]]
+
+
+:: Hub {"position":"700,750","size":"100,100"}
+\:: Hub
+你回到了夜市入口，周围人声鼎沸，灯火通明。
+目前心情：<<print $mood>> | 已学词汇：<<print $learnedVocab.length>>/5
+
+接下来想去哪？
+[[去 Mamak 摊 -> MamakStall]]
+[[去沙爹摊 -> SatayStall]]
+[[去传统游戏摊 -> GameStall]]
+[[去便利店 -> KedaiRuncit]]
+[[去接受最终测验 -> QuizIntro]]
+
+
+:: KedaiRuncit {"position":"1000,1075","size":"100,100"}
+\:: KedaiRuncit
+<<set $location = "Shop">>
+逛累了，你们走进一家传统的 Kedai Runcit (杂货店)。
+店里堆满了饼干、泡面和日用品。
+
+Ali：“我想买包纸巾。你会说 'Tisu' 吗？”
+[[成功说出 Tisu -> SuccessShop]]
+[[忘记单字，用手指比画 -> GestureShop]]
+
+\:: SuccessShop
+店主立刻拿给你：“Ini dia.” (给。)
+Ali：“不错哦，简单的单字你都记住了。”
+[[回到夜市入口 -> Hub]]
+
+\:: GestureShop
+你用手指了指纸巾。店主心领神会地拿给你。
+Ali：“虽然没说话，但沟通成功了！肢体语言也是国际语言嘛。”
+[[回到夜市入口 -> Hub]]
+
+
+:: MamakStall {"position":"575,725","size":"100,100"}
+\:: MamakStall
+<<set $location = "Mamak">>
+你们来到一家灯火通明的 Mamak 摊位。空气中充满了茶香。
+老板正熟练地将茶从高处倒进杯子里，发出哗啦哗啦的声音。
+
+Ali：“这就是著名的 **<<vocab "teh tarik">>** (拉茶)！你看老板多厉害。”
+Ali：“在这里点餐，我们通常会叫老板 **'<<vocab "boss">>'**，这是很道地的称呼哦。”
+Ali：“如果要带走，我们要说 **'<<vocab "tapau">>'**。”
+
+你该怎么办？
+[[尝试自己用马来语点餐："Boss, Teh Tarik satu, tapau!" -> SuccessMamak]]
+[[有点害羞，请 Ali 帮忙点 -> HelpMamak]]
+[[不小心把“Tapau”听成“Tidur”（睡觉），闹了笑话 -> FailMamak]]
+
+\:: SuccessMamak
+<<set $mood += 10>>
+老板笑着竖起大拇指：“Baik Boss! Satu Teh Tarik tapau!”
+Ali：“太棒了！你发音很标准！老板看起来很开心。”
+[[回到夜市入口 -> Hub]]
+
+\:: HelpMamak
+Ali 帮你点了两杯热拉茶。
+Ali：“没关系，第一次来难免紧张。下次试试看自己说‘Boss’和‘Tapau’吧！”
+你们坐在桌边享受香浓的拉茶。
+[[回到夜市入口 -> Hub]]
+
+\:: FailMamak
+<<set $mood -= 5>>
+你大声说：“Boss, Teh Tarik satu, Tidur!” (老板，一杯拉茶，睡觉！)
+老板愣了一下，然后哈哈大笑：“Hahaha, 这里不能睡觉哦！是要 Tapau 吗？”
+Ali 笑得弯下腰：“哈哈，是 Tapau (打包) 啦！不过老板觉得你很可爱。”
+[[回到夜市入口 -> Hub]]
+
+
+:: Q1 {"position":"825,1400","size":"100,100"}
+\:: Q1
+<h3>第一题</h3>
+<p>当你想叫摊主过来点餐时，最合适且通用的称呼是什么？</p>
+[[A. 叔叔 -> Q1_Wrong]]
+[[B. 老板 -> Q1_Correct]]
+[[C. 先生 -> Q1_Wrong]]
+[[D. Abang -> Q1_Wrong]]
+
+\:: Q1_Correct
+<<set $score += 20>>
+✅ 正确！在夜市叫 **“Boss”** 是非常道地的做法。
+[[下一题 -> Q2]]
+
+\:: Q1_Wrong
+不太对哦。虽然“Abang”（哥哥）也可以，但在夜市“Boss”更普遍！
+[[下一题 -> Q2]]
+
+
+:: Q2 {"position":"1100,1400","size":"100,100"}
+\:: Q2
+<h3>第二题</h3>
+<p>如果你想把食物带回宿舍吃，应该跟老板说什么？</p>
+[[A. Makan sini -> Q2_Wrong]]
+[[B. Bungkus -> Q2_Wrong]]
+[[C. Tapau -> Q2_Correct]]
+[[D. Take away -> Q2_Wrong]]
+
+\:: Q2_Correct
+<<set $score += 20>>
+✅ 太棒了！**"Tapau"** 是来自广东话的在地用语，每个人都懂。
+[[下一题 -> Q3]]
+
+\:: Q2_Wrong
+"Bungkus" 是标准马来语，但在夜市口语中 "Tapau" 更常用！
+[[下一题 -> Q3]]
+
+
+:: Q3 {"position":"700,1650","size":"100,100"}
+\:: Q3
+<h3>第三题</h3>
+<p>“Jom makan！”这句话的意思是？</p>
+[[A. 我们走吧 -> Q3_Wrong]]
+[[B. 我们去吃吧 -> Q3_Correct]]
+[[C. 很好吃 -> Q3_Wrong]]
+[[D. 我不饿 -> Q3_Wrong]]
+
+\:: Q3_Correct
+<<set $score += 20>>
+✅ 正确！"Jom" 是 "Let's go"，"Makan" 是 "Eat"。
+[[下一题 -> Q4]]
+
+\:: Q3_Wrong
+❌ 答案是 "我们去吃吧"！
+[[下一题 -> Q4]]
+
+
+:: Q4 {"position":"450,1650","size":"100,100"}
+\:: Q4
+<h3>第四题</h3>
+<p>马来西亚著名的拉茶名称是什么？</p>
+[[A. Kopi O -> Q4_Wrong]]
+[[B. Teh C -> Q4_Wrong]]
+[[C. 拉茶 -> Q4_Correct]]
+[[D. Milo Ais -> Q4_Wrong]]
+
+\:: Q4_Correct
+<<set $score += 20>>
+✅ 正确！**"Teh Tarik"** 就是拉茶，必喝饮料！
+[[下一题 -> Q5]]
+
+\:: Q4_Wrong
+❌ 不对，拉茶是 "Teh Tarik"。
+[[下一题 -> Q5]]
+
+
+:: Q5 {"position":"425,1900","size":"100,100"}
+\:: Q5
+<h3>第五题</h3>
+<p>傍晚开始，充满美食和娱乐的露天市集被称为？</p>
+[[A. 购物中心 -> Q5_Wrong]]
+[[B. 夜市 -> Q5_Correct]]
+[[C. 国油 -> Q5_Wrong]]
+[[D. Kampung Baru -> Q5_Wrong]]
+
+\:: Q5_Correct
+<<set $score += 20>>
+✅ 完全正确！那就是 **<<vocab "pasar malam">>** (夜市)！
+[[查看成绩 -> FinalResult]]
+
+\:: Q5_Wrong
+❌ 答案是 "Pasar Malam"。
+[[查看成绩 -> FinalResult]]
+
+
+:: QuizIntro {"position":"600,1350","size":"100,100"}
+\:: QuizIntro
+Ali：“好了，我们逛了一圈。现在我要考考你今晚学到的知识！”
+Ali：“总共有 5 题，每题 20 分。准备好了吗？”
+[[开始测验 -> Q1]]
+
+
+:: SatayStall {"position":"1100,725","size":"100,100"}
+\:: SatayStall
+<<set $location = "Satay">>
+烟雾缭绕，炭烤的香气让你肚子咕噜咕噜叫。
+一位华人阿姨正在刷酱，旁边坐着几位印度裔大学生。
+
+阿姨看到你，热情地说：“靓仔，要不要试试沙爹？快点 **<<vocab "makan">>** (吃) 啦，刚烤的最好吃！”
+Ali 小声翻译：“阿姨叫你快点吃。'Makan' 就是吃的意思，很常用的字。”
+
+你拿起一串沙爹，沾满了花生酱。
+[[大口吃起来，赞不绝口 -> HappySatay]]
+[[因为太烫不敢吃，犹豫不决 -> ShySatay]]
+[[想问阿姨有没有素食的沙爹 -> QuestionSatay]]
+
+\:: HappySatay
+<<set $mood += 10>>
+你：“Sedap! (好吃！)”
+阿姨笑得很开心：“对啊！就是要这样 **<<vocab "makan">>** 才过瘾！”
+Ali：“看来你很喜欢马来西亚美食呢！”
+[[回到夜市入口 -> Hub]]
+
+\:: ShySatay
+你小心翼翼地吹凉沙爹。
+Ali：“小心烫哦。其实你可以跟阿姨说 'Panas' (烫)。”
+阿姨看到你小心翼翼的样子，温柔地说：“慢慢吃，没人跟你抢。”
+[[回到夜市入口 -> Hub]]
+
+\:: QuestionSatay
+你问阿姨：“Ada vegetarian?” (有素食吗？)
+阿姨摇摇头：“没有哦，这是鸡肉和牛肉的。但那边有豆腐花可以吃！”
+虽然没吃到素食沙爹，但你学会了询问饮食习惯。
+[[回到夜市入口 -> Hub]]
+
+
+:: Start {"position":"825,300","size":"100,100"}
+<style>
+body { background-color: #f4f1ea; font-family: "Microsoft JhengHei", sans-serif; color: #333; }
+#passages { background: transparent !important; border: none !important; box-shadow: none !important; max-width: 1200px; margin: 0 auto; padding: 20px; }
+.splash-container { display: flex; flex-wrap: wrap; gap: 40px; align-items: flex-start; justify-content: center; }
+.left-panel { flex: 1; min-width: 300px; max-width: 400px; background: #fff; padding: 40px; border-radius: 20px; box-shadow: 0 10px 25px rgba(0,0,0,0.05); text-align: left; }
+.tag-pill { background: #e0f7fa; color: #006064; padding: 5px 15px; border-radius: 20px; font-weight: bold; font-size: 0.9em; display: inline-block; margin-bottom: 15px; }
+h1.main-title { font-size: 2.8em; line-height: 1.2; margin: 10px 0 20px 0; color: #1a2639; }
+p.intro-text { color: #546e7a; line-height: 1.6; margin-bottom: 30px; }
+.author-badge { background: #263238; color: #fff; padding: 10px 20px; border-radius: 30px; font-size: 0.9em; display: inline-block; margin-bottom: 40px; }
+.btn-primary { background: #b87333; color: white; padding: 15px 30px; border-radius: 30px; text-decoration: none; font-weight: bold; font-size: 1.1em; display: block; text-align: center; transition: transform 0.2s; cursor: pointer; border: none; width: fit-content; }
+.btn-primary:hover { transform: scale(1.05); background: #a06020; }
+.btn-secondary { background: #fff; border: 2px solid #ddd; color: #333; padding: 10px 20px; border-radius: 20px; margin-top: 15px; cursor: pointer; font-weight: bold; display: block; width: fit-content; }
+.right-panel { flex: 1.5; min-width: 350px; background: #fff; padding: 30px; border-radius: 30px; box-shadow: 0 10px 25px rgba(0,0,0,0.05); }
+.hero-image { width: 100%; height: auto; border-radius: 20px; object-fit: cover; margin-bottom: 20px; }
+h2.section-title { font-size: 1.8em; margin-bottom: 15px; border-left: 5px solid #b87333; padding-left: 15px; }
+.grid-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 20px; }
+.card { background: #fafafa; border: 1px solid #eee; border-radius: 15px; padding: 20px; }
+.card h3 { margin-top: 0; color: #00695c; font-size: 1.1em; }
+.card p { font-size: 0.9em; color: #666; margin: 0; }
+.mascot-overlay { position: absolute; bottom: -20px; right: -20px; width: 150px; opacity: 0.9; pointer-events: none; }
+@media (max-width: 768px) { .grid-cards { grid-template-columns: 1fr; } .left-panel, .right-panel { max-width: 100%; } }
+</style>
+
+<div class="splash-container">
+    <div class="left-panel">
+        <span class="tag-pill">MALAYSIA LIFE QUEST</span>
+        <h1 class="main-title">外国人在<br>马来西亚夜市<br>大冒险</h1>
+        <p class="intro-text">
+            互动式多元文化学习故事。刚到马来西亚的国际学生，在本地朋友 Ali 的带领下探索 Pasar Malam（夜市），体验美食、游戏与在地生活用语。
+        </p>
+        <div class="author-badge">作者：你的游戏设计师</div>
+        <button class="btn-primary" onclick="story.goTo('BusStation')">开始我的台湾生活</button>
+        <button class="btn-secondary" onclick="Engine.show('menu')">读取进度 Save</button>
+    </div>
+
+    <div class="right-panel">
+        <img src="https://images.unsplash.com/photo-1596423736780-6b5474d7b92d?q=80&w=1000&auto=format&fit=crop" class="hero-image" alt="马来西亚夜市">
+        
+        <h2 class="section-title">游戏介绍</h2>
+        <p style="line-height: 1.6; color: #555;">
+            欢迎来到马来西亚！你将接触到许多新的文化和活动。夜市有美食与游戏；与不同族群互动时常使用「Boss」、「Makan」等地道用语；马来西亚也很重视多元文化的融合。
+        </p>
+
+        <div class="grid-cards">
+            <div class="card"><h3>玩法</h3><p>选择行动与对话，体验不同的结果。</p></div>
+            <div class="card"><h3>目标</h3><p>学会 5 个马来西亚生活关键词汇。</p></div>
+            <div class="card"><h3>功能</h3><p>保留 Save 与 Restart 按钮。</p></div>
+            <div class="card"><h3>结局</h3><p>共有三种：夜市达人、文化探索家、新手。</p></div>
+        </div>
+    </div>
+    
+    <img src="https://via.placeholder.com/150?text=Mascot" class="mascot-overlay" alt="Mascot">
+</div>
+
+
+:: Startup [StoryInit] {"position":"700,300","size":"100,100"}
+\:: Startup
+<<set $mood = 50>>
+<<set $score = 0>>
+<<set $learnedVocab = []>>
+<<set $vocabDefs = {
+    "makan": "马来语「吃」的意思。常用于邀请好友：'Jom makan!' (我们去吃吧！)",
+    "teh tarik": "拉茶。马来西亚国民饮料，茶中加入炼乳，口感香滑。",
+    "boss": "对摊主的亲切称呼，不分男女老少都可以叫 'Boss' 或 'Bossku'。",
+    "tapau": "打包。来自广东话借词，指外带食物。'Saya nak tapau' (我要打包)。",
+    "pasar malam": "夜市。通常在傍晚开始，贩售食物、衣物和游戏。"
+}>>
+
+<<widget "vocab">>
+    <<if !$learnedVocab.includes($args[0])>>
+        <div class="vocab-popup">
+            <h3>📖 新词汇学习：<<print $args[0]>></h3>
+            <p><<print $vocabDefs[$args[0]]>></p>
+            <button onclick="$learnedVocab.push('<<$args[0]>>'); $('.vocab-popup').remove();">我学完了！</button>
+        </div>
+        <style>.vocab-popup { background: #fff8e1; border: 2px solid #ffb300; padding: 20px; margin: 20px auto; border-radius: 10px; text-align: center; max-width: 400px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); z-index: 999; position: relative; } button { background: #ff9800; color: white; border: none; padding: 8px 16px; border-radius: 5px; cursor: pointer; margin-top: 10px; font-weight: bold; } button:hover { background: #e68900; }</style>
+    <<else>>
+        <span style="color: #d84315; font-weight: bold; border-bottom: 2px dashed #d84315;"><<print $args[0]>></span>
+    <<endif>>
+<</widget>>
